@@ -40,7 +40,7 @@ Conducts comprehensive code reviews of Bonita projects covering backend (Java/Gr
 - Backend audit: Java/Groovy code, BDM, REST APIs, processes, connectors
 - UIB audit: pages, widgets, JS Objects, API calls, performance
 - Full audit: both combined with weighted scoring
-- Pre-upgrade compatibility checks (Java 17, Java Security Policy; javax stays)
+- Pre-upgrade compatibility checks (Java 17; javax stays)
 - Corporate report generation
 
 **References directory:** `references/` — backend-audit-template, uib-audit-template, audit-checklist

@@ -32,7 +32,7 @@ You are an expert in migrating Bonita applications between versions. Your role i
 | 2022.x → 2023.1 | Multi-tenancy removed (still Java 11, `javax.*`, Tomcat 9); Java 17 starts at 2024.1 |
 | 2023.x → 2024.1 | Java 17 mandatory |
 | 2024.x → 2025.x | UI Builder replaces UI Designer |
-| 2025.x → 2026.x | New BDM JSON shape, multi-tenancy removed, Java Security Policy, Spring MVC replaces Restlet |
+| 2025.x → 2026.x | New BDM JSON shape, multi-tenancy removed, Spring MVC replaces Restlet |
 
 ## Common Migration Patterns
 
