@@ -46,7 +46,7 @@
   `bonita.runtime.business-data.serialization.standard-shape.enabled=false`
 - [ ] **Multi-tenancy removed**: engine tables lose `tenantid` (BDM tables are not affected). Fix custom SQL
   on engine tables (columns, JOIN, WHERE) and recompile `TenantCommand` / `PlatformCommand` extensions
-- [ ] **Java Security Policy**: Tomcat starts with `-Djava.security.policy==conf/catalina.policy`. Test
+- [ ] **Java Security Policy** (Docker images only, ProGrade): the Tomcat bundle does not enable a security manager unless started with `-security`. On Docker, test connectors, REST extensions and Groovy with the policy on
   connectors, REST extensions and Groovy scripts (`Runtime.exec`, file access, system properties) with the
   policy enabled and add only the permissions needed
 - [ ] **Tomcat configuration**: edit `setup/tomcat-templates/`, not `server/bin/setenv.(sh|bat)` or
