@@ -15,7 +15,7 @@ This is the full template for Bonita front-end (UI Builder / Appsmith-based) aud
 | **Auditors** | [Consultant Name(s)] |
 | **Date** | [Month Year] |
 | **Project Audited** | [Project Name] |
-| **Platform** | Bonitasoft UI Builder (Appsmith-based) |
+| **Platform** | Bonita UI Builder (Appsmith-based) |
 
 ---
 

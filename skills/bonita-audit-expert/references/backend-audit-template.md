@@ -13,7 +13,7 @@ Fill in all fields before generating the report:
 * **Client Email:** [Contact Email]
 * **Project Name:** [Project Name]
 * **Date:** [Month Year] (e.g., December 2024)
-* **Bonitasoft Consultant:** [Consultant Name]
+* **Ofelia Consultant:** [Consultant Name]
 * **Consultant Email:** [Consultant Email]
 * **Technical Configuration:**
     * **Bonita BPM Version:** [e.g., 2024.2, 2025.1]
@@ -405,7 +405,7 @@ Please follow the link here to send your feedback: [Link to Survey]
 
 ## 10. Our A La Carte Services
 
-* **SIP (Strategic Implementation Partner):** Expert support to carry out your project successfully following Bonitasoft best practices.
+* **SIP (Strategic Implementation Partner):** Expert support to carry out your project successfully following Ofelia best practices.
 * **Audit:** Validation of your Bonita platform configuration (sizing, security, performance) and code review to ensure best practices.
 * **Bonita Update:** Technical assistance to upgrade your Bonita version to benefit from new functionalities.
 * **Urgent Project Delivery:** Fast-track your project to production using Bonita's full expertise.
