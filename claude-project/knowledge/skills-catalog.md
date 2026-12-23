@@ -16,7 +16,7 @@
 | `bonita-estimation-expert` | ★★★ Enterprise | Yes | Effort estimation, project sizing, how long, budget, proposal, PS quotes |
 | `bonita-groovy-expert` | ★★★ Enterprise | Yes | Groovy scripts in processes, initProcess, connector scripts, .proc files |
 | `bonita-integration-testing-expert` | ★★★ Enterprise | Yes | Integration tests, controller tests, `doHandle` testing, full request lifecycle |
-| `bonita-migration-expert` | ★★★ Enterprise | Yes | Version migration, Groovy→Java, javax→jakarta, BDM schema migration |
+| `bonita-migration-expert` | ★★★ Enterprise | Yes | Version migration, Groovy→Java, BDM schema migration |
 | `bonita-performance-expert` | ★★★ Enterprise | Yes | Performance issues, slow processes, timeouts, memory leaks, high CPU |
 | `bonita-process-expert` | ★★★ Enterprise | Yes | Process modeling, `.proc` files, subprocesses, actors, contracts, timers |
 | `bonita-rest-api-expert` | ★★★ Enterprise | Yes | REST API extensions, controllers, DTOs, services, OpenAPI documentation |
@@ -40,7 +40,7 @@ Conducts comprehensive code reviews of Bonita projects covering backend (Java/Gr
 - Backend audit: Java/Groovy code, BDM, REST APIs, processes, connectors
 - UIB audit: pages, widgets, JS Objects, API calls, performance
 - Full audit: both combined with weighted scoring
-- Pre-upgrade compatibility checks (javax→jakarta, Groovy 2→4, Hibernate 5→6)
+- Pre-upgrade compatibility checks (Java 17, Java Security Policy; javax stays)
 - Corporate report generation
 
 **References directory:** `references/` — backend-audit-template, uib-audit-template, audit-checklist
@@ -205,9 +205,9 @@ Expert in migrating Bonita applications between versions.
 
 **Key capabilities:**
 - Bonita 7.x → 2021+ transition
-- Bonita 2021+ → 2023+ (Jakarta EE) transition
-- javax → jakarta namespace migration
-- Groovy 2 → 4 migration
+- Bonita 2021+ → 2023+ transition (still `javax.*`, Tomcat 9)
+- No javax → jakarta migration up to 2026.x
+- Groovy 3 compatibility (no Groovy 4 up to 2026.x)
 - Hibernate 5 → 6 migration
 - BDM schema migration
 - REST API extension migration

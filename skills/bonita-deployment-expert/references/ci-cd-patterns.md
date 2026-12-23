@@ -69,16 +69,26 @@ jobs:
         uses: actions/download-artifact@v4
 
       - name: Deploy to Bonita
+        env:
+          BONITA_USER: ${{ secrets.BONITA_USER }}
+          BONITA_PASS: ${{ secrets.BONITA_PASS }}
         run: |
-          # Login
-          TOKEN=$(curl -s -X POST "${{ vars.BONITA_URL }}/loginservice" \
-            -d "username=${{ secrets.BONITA_USER }}&password=${{ secrets.BONITA_PASS }}" \
-            -c cookies.txt | jq -r '.token')
+          # Login: credentials are read from files, never passed as command line arguments
+          umask 077
+          trap 'rm -f user.txt pass.txt cookies.txt' EXIT
+          printf '%s' "$BONITA_USER" > user.txt
+          printf '%s' "$BONITA_PASS" > pass.txt
+          curl -sf -c cookies.txt "${{ vars.BONITA_URL }}/loginservice" \
+            --data-urlencode username@user.txt \
+            --data-urlencode password@pass.txt \
+            --data redirect=false
+          TOKEN=$(awk '$6=="X-Bonita-API-Token"{print $7}' cookies.txt)
 
           # Upload .bar
-          curl -X POST "${{ vars.BONITA_URL }}/API/processUpload" \
-            -b cookies.txt \
-            -F "file=@bonita-application/*.bar"
+          BAR=$(ls bonita-application/*.bar | head -n 1)
+          curl -sf "${{ vars.BONITA_URL }}/API/processUpload" \
+            -b cookies.txt -H "X-Bonita-API-Token: $TOKEN" \
+            -F "file=@$BAR"
 ```
 
 ## Jenkins Pipeline

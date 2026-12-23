@@ -146,7 +146,7 @@ You are an expert in prompt efficiency for Claude Code workflows. Your role is t
 <external_context>
   <source>Bonita 2025.1 release notes</source>
   <url>https://documentation.bonitasoft.com/bonita/2025.1/release-notes</url>
-  <summary>New REST API v2, deprecated XML forms, Tomcat 10.1 required</summary>
+  <summary>New REST API v2, deprecated XML forms, Java 17 required</summary>
 </external_context>
 
 <task id="1" title="Update release notes">

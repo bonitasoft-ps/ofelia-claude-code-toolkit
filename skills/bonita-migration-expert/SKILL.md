@@ -1,6 +1,6 @@
 ---
 name: bonita-migration-expert
-description: "Use when the user asks about migrating Bonita applications between versions, Groovy to Java migration, javax to jakarta namespace changes, BDM schema migration, REST API extension migration, process version migration, or any version-specific breaking changes. Covers Bonita 7.x to 2021+ and 2023+ (Jakarta) transitions."
+description: "Use when the user asks about migrating Bonita applications between versions, Groovy to Java migration, BDM schema migration, REST API extension migration, process version migration, or any version-specific breaking changes. Covers Bonita 7.x to 2021+ and 2023+ transitions."
 allowed-tools: Read, Grep, Glob, Bash
 user-invocable: true
 ---
@@ -29,25 +29,16 @@ You are an expert in migrating Bonita applications between versions. Your role i
 |---------|-----------------|
 | 7.11 → 2021.1 | Version naming change, REST API v2 |
 | 2021.x → 2022.x | UI Designer updates, living app changes |
-| 2022.x → 2023.1 | **Jakarta EE** (javax → jakarta), Groovy 4, Hibernate 6, Tomcat 10.1 |
-| 2023.x → 2024.1 | Java 17 mandatory, Groovy 4 mandatory |
+| 2022.x → 2023.1 | Multi-tenancy removed (still Java 11, `javax.*`, Tomcat 9); Java 17 starts at 2024.1 |
+| 2023.x → 2024.1 | Java 17 mandatory |
 | 2024.x → 2025.x | UI Builder replaces UI Designer |
+| 2025.x → 2026.x | New BDM JSON shape, multi-tenancy removed, Java Security Policy, Spring MVC replaces Restlet |
 
 ## Common Migration Patterns
 
-### 1. javax → jakarta (2023.1+)
+### 1. No javax → jakarta migration
 
-```bash
-# Find all javax imports that need migration
-grep -rn "import javax\." --include="*.java" --include="*.groovy" src/
-```
-
-| Old package | New package |
-|-------------|-------------|
-| `javax.servlet.*` | `jakarta.servlet.*` |
-| `javax.persistence.*` | `jakarta.persistence.*` |
-| `javax.validation.*` | `jakarta.validation.*` |
-| `javax.xml.bind.*` | `jakarta.xml.bind.*` |
+Verified in the 2026.2 bundle (u0-u3, engine 11.1.x): Tomcat 9.0.x, `javax.*` (no `jakarta.*` namespace), Hibernate 5.6, Groovy 3.0, Spring 5.3, Java 17. No javax->jakarta, Hibernate 6 or Groovy 4 changes are needed up to 2026.x; do not make them in customer code. APIs removed from the JDK since Java 11 (`javax.xml.bind`, `javax.activation`) still need an explicit dependency. A future Bonita 12 change is not yet verified.
 
 ### 2. Groovy → Java Migration
 
@@ -61,7 +52,7 @@ See `references/groovy-to-java-migration.md` for complete pattern mapping.
 |---------|-------------|
 | 7.x | `RestApiController implements RestApiExtension` |
 | 2021+ | Same interface, different page API |
-| 2023+ | Jakarta servlet API |
+| 2023+ | Same, still `javax.servlet` |
 
 ### 4. BDM Schema Migration
 
@@ -89,9 +80,6 @@ See `references/groovy-to-java-migration.md` for complete pattern mapping.
 ## Detection Commands
 
 ```bash
-# Find javax imports (needs jakarta migration)
-grep -rn "import javax\." --include="*.java" --include="*.groovy" .
-
 # Find deprecated Bonita API usage
 grep -rn "ProcessAPI\|IdentityAPI\|ProfileAPI" --include="*.java" .
 

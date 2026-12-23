@@ -11,7 +11,7 @@
 | Bonita version | e.g. `2024.2` / `7.15.x` |
 | Java | 17 (Studio 2023+) / 11 (legacy 2021) |
 | Build | Maven, official Bonita archetypes only |
-| Namespace | `jakarta.*` (2023+) / `javax.*` (legacy) |
+| Namespace | `javax.*` (all versions up to 2026.x) |
 | Test Toolkit | 3.1.x |
 
 Dependencies: use the **official Maven archetypes** for every extension point.

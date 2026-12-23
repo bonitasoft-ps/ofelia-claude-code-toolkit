@@ -189,11 +189,17 @@ while (attempt < maxRetries && !success) {
 ### Pattern: Debug a Stuck Process
 
 ```bash
+# 0. Log in (the REST API does not take basic auth). login.data is a private file, never
+#    pass credentials on the command line. Content:
+#    username=<user>&password=<url-encoded password>&redirect=false
+curl -s -c cookies.txt -d @login.data "http://localhost:8080/bonita/loginservice"
+TOKEN=$(awk '$6=="X-Bonita-API-Token"{print $7}' cookies.txt)
+
 # 1. Check the process instance state via Admin Console REST API
-curl -s -u admin:install "http://localhost:8080/bonita/API/bpm/case/PROCESS_INSTANCE_ID" | jq .
+curl -s -b cookies.txt -H "X-Bonita-API-Token: $TOKEN" "http://localhost:8080/bonita/API/bpm/case/PROCESS_INSTANCE_ID" | jq .
 
 # 2. Check pending work items for the process
-curl -s -u admin:install "http://localhost:8080/bonita/API/bpm/flowNode?p=0&c=50&f=rootContainerId=PROCESS_INSTANCE_ID" | jq .
+curl -s -b cookies.txt -H "X-Bonita-API-Token: $TOKEN" "http://localhost:8080/bonita/API/bpm/flowNode?p=0&c=50&f=rootContainerId=PROCESS_INSTANCE_ID" | jq .
 
 # 3. Look for work queue warnings in logs
 grep "PROCESS_INSTANCE_ID\|work.*queue.*full\|execute.*stuck" bonita-technical.log
@@ -205,8 +211,8 @@ grep "PROCESS_INSTANCE_ID\|work.*queue.*full\|execute.*stuck" bonita-technical.l
 ### Pattern: Debug REST API 500
 
 ```bash
-# 1. Reproduce the request with verbose logging
-curl -v -u user:pass \
+# 1. Reproduce the request with verbose logging (log in first, as in the previous pattern)
+curl -v -b cookies.txt -H "X-Bonita-API-Token: $TOKEN" \
   "http://localhost:8080/bonita/API/extension/myEndpoint?param=value" \
   2>&1 | tail -50
 

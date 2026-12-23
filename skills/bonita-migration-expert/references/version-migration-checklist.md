@@ -14,32 +14,18 @@
 - [ ] Check UI Designer page compatibility
 - [ ] Verify Living Application navigation
 - [ ] Update REST API extension permissions
-- [ ] Test multi-tenancy configuration
 
-## 2022.x → 2023.1 (Jakarta Migration)
+## 2022.x → 2023.1
 
-**This is the most impactful migration.**
-
-- [ ] **javax → jakarta**: Replace ALL javax imports
-  - `javax.servlet` → `jakarta.servlet`
-  - `javax.persistence` → `jakarta.persistence`
-  - `javax.validation` → `jakarta.validation`
-  - `javax.xml.bind` → `jakarta.xml.bind`
-- [ ] **Groovy 3 → 4**: Check Groovy script compatibility
-  - Test all `.groovy` scripts
-  - Check `@CompileStatic` compatibility
-- [ ] **Hibernate 5 → 6**: Update HQL queries
-  - Implicit joins may behave differently
-  - Check criteria API usage
-- [ ] **Tomcat 9 → 10.1**: Update servlet filters and listeners
-- [ ] Update all Maven dependencies to Jakarta-compatible versions
+- [ ] Java 17 runtime; recompile custom artifacts
+- [ ] Multi-tenancy removed
+- [ ] Keep `javax.*` imports. Verified in the 2026.2 bundle (u0-u3, engine 11.1.x): Tomcat 9.0.x, `javax.*` (no `jakarta.*` namespace), Hibernate 5.6, Groovy 3.0, Spring 5.3, Java 17. No javax->jakarta, Hibernate 6 or Groovy 4 changes are needed up to 2026.x; do not make them in customer code.
 - [ ] Run full regression test suite
 
 ## 2023.x → 2024.1
 
 - [ ] Verify Java 17 is the runtime (mandatory)
 - [ ] Replace Java 11 patterns with Java 17 features (records, sealed classes)
-- [ ] Verify Groovy 4 compatibility (mandatory)
 - [ ] Check for removed/deprecated APIs
 
 ## 2024.x → 2025.x
@@ -51,6 +37,21 @@
   - Verify data bindings
 - [ ] Update REST API extensions for new frontend API
 - [ ] Test process forms in new UI Builder
+
+## 2024.x / 2025.x → 2026.x
+
+- [ ] **BDM JSON shape (since 2026.1)**: scalar queries (COUNT, SUM...) return `{"value": n}` and
+  single-entity queries return an object instead of a one-element array; lists are unchanged. Check
+  front-ends and HTTP consumers. Temporary escape hatch:
+  `bonita.runtime.business-data.serialization.standard-shape.enabled=false`
+- [ ] **Multi-tenancy removed**: engine tables lose `tenantid` (BDM tables are not affected). Fix custom SQL
+  on engine tables (columns, JOIN, WHERE) and recompile `TenantCommand` / `PlatformCommand` extensions
+- [ ] **Java Security Policy**: Tomcat starts with `-Djava.security.policy==conf/catalina.policy`. Test
+  connectors, REST extensions and Groovy scripts (`Runtime.exec`, file access, system properties) with the
+  policy enabled and add only the permissions needed
+- [ ] **Tomcat configuration**: edit `setup/tomcat-templates/`, not `server/bin/setenv.(sh|bat)` or
+  `bonita.xml`, which `start-bonita` regenerates
+- [ ] **Restlet replaced by Spring MVC**: recompile and test every custom REST API Extension
 
 ## General Pre-Migration Checklist
 

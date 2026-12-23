@@ -239,9 +239,9 @@ mvn clean compile -Xlint:deprecation 2>&1 | grep "deprecated"
 </properties>
 ```
 
-2. **Check for javax → jakarta namespace changes** (if upgrading to Jakarta EE):
+2. **Check APIs removed from the JDK** (keep `javax.*`; Bonita up to 2026.x has no jakarta namespace, verified in the 2026.2 bundle):
 ```bash
-grep -r "javax.mail" --include="*.java" .
+grep -r "javax.xml.bind" --include="*.java" .
 grep -r "javax.activation" --include="*.java" .
 ```
 
