@@ -256,6 +256,13 @@ if [ "$INSTALL_PROJECT" = true ]; then
     echo -e "  ${GREEN}✓${NC} $skill_count skills installed"
 
     # --- Configs ---
+    # Keep a copy of anything the project already has before overwriting it
+    for existing in checkstyle.xml pmd-ruleset.xml .editorconfig; do
+        if [ -f "$PROJECT_DIR/$existing" ]; then
+            cp -p "$PROJECT_DIR/$existing" "$PROJECT_DIR/$existing.bak-$(date +%Y%m%d-%H%M%S)"
+        fi
+    done
+
     config_count=0
     # .editorconfig always
     if [ -f "$TOOLKIT_DIR/configs/.editorconfig" ]; then
