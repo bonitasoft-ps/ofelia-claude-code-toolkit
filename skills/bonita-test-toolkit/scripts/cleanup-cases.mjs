@@ -6,6 +6,9 @@
  * Archived ones are removed too, so test runs leave no trace in the monitoring screens.
  * Business data (Applicant, Opportunity...) written by the cases is NOT deleted.
  *
+ * Irreversible, and it filters by start date only: on a shared server it also deletes the cases that
+ * other people started on that process since <sinceIso>. Never point it at production.
+ *
  * Usage: node cleanup-cases.mjs <sinceIso> [baseUrl]      env: ROOT_PROCESS (required: name of the root process)
  */
 const [since, BASE = 'http://localhost:8080/bonita'] = process.argv.slice(2);

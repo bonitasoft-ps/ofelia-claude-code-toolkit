@@ -280,6 +280,13 @@ install_project() {
         cp "$TOOLKIT_DIR/hooks/scripts/$hook" "$PROJECT_DIR/.claude/hooks/"
     done
 
+    # Keep a copy of anything the project already has before overwriting it
+    for existing in .claude/settings.json checkstyle.xml pmd-ruleset.xml .editorconfig; do
+        if [ -f "$PROJECT_DIR/$existing" ]; then
+            cp -p "$PROJECT_DIR/$existing" "$PROJECT_DIR/$existing.bak-$(date +%Y%m%d-%H%M%S)"
+        fi
+    done
+
     echo -e "  Copying config files to project root..."
     cp "$TOOLKIT_DIR/configs/checkstyle.xml" "$PROJECT_DIR/"
     cp "$TOOLKIT_DIR/configs/pmd-ruleset.xml" "$PROJECT_DIR/"
